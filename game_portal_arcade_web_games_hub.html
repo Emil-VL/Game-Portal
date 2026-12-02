@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidar Ljung | Interactive Learning Game Portal</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        portalBg: '#090d16',
+                        portalCard: '#111827',
+                        vidarBeige: '#E8D5B7',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white overflow-x-hidden relative">
+
+    <!-- Subtle Ambient Background Glow & Grid -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_65%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-600/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl animate-pulse-slow"></div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="relative z-20 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- Left: Vidar Ljung Custom Vector Logo + Game Portal Badge -->
+            <a href="#" class="flex items-center gap-3.5 sm:gap-4 group focus:outline-none">
+                <!-- Vidar Ljung Heather Emblem & Wordmark -->
+                <svg viewBox="0 0 285 84" class="h-11 sm:h-13 w-auto shrink-0 transition-transform duration-300 group-hover:scale-[1.02]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vidar Ljung - Den lilla skolan med det stora hjärtat">
+                    <!-- Heather Branch Emblem -->
+                    <g stroke="#E8D5B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24 68 V20"/>
+                        <path d="M24 28 C17 20 12 11 14 7 C17 4 23 11 24 23"/>
+                        <path d="M24 40 C14 34 8 26 10 21 C13 17 20 25 24 37"/>
+                        <path d="M24 35 C31 26 36 18 34 13 C31 10 25 18 24 30"/>
+                    </g>
+                    <!-- VIDAR LJUNG Wordmark -->
+                    <text x="48" y="32" fill="#E8D5B7" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="28" letter-spacing="3.8">VIDAR</text>
+                    <text x="48" y="59" fill="#E8D5B7" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="28" letter-spacing="3.8">LJUNG</text>
+                    <!-- Byline -->
+                    <text x="49" y="71" fill="#E8D5B7" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1.5" opacity="0.92">DEN LILLA SKOLAN MED</text>
+                    <text x="49" y="80" fill="#E8D5B7" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1.5" opacity="0.92">DET STORA HJÄRTAT</text>
+                </svg>
+
+                <span class="hidden sm:block h-8 w-px bg-slate-800"></span>
+
+                <!-- Game Portal Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 shadow-inner">
+                    <i class="fa-solid fa-gamepad text-indigo-400 text-sm"></i>
+                    <span class="font-display font-bold text-xs sm:text-sm tracking-wide uppercase">Game Portal</span>
+                </div>
+            </a>
+
+            <!-- Right: Live Game Count & Interactive Learning Material Pill -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-3.5 py-2 rounded-full border border-emerald-500/25">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span id="game-count-badge">6 Interactive Games</span>
+                </div>
+                <div class="hidden md:inline-flex items-center gap-2 text-xs font-semibold text-amber-200 bg-amber-500/10 px-3.5 py-2 rounded-full border border-amber-500/25">
+                    <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+                    <span>Interactive Learning Material</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111827] border border-slate-700/70 text-xs sm:text-sm font-medium text-[#E8D5B7] mb-5 shadow-md">
+                <i class="fa-solid fa-sparkles text-amber-400"></i>
+                <span>Vidar Ljung Educational Hub • Play &amp; Learn</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                Interactive Learning <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-amber-300 to-cyan-400">Game Portal</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Welcome to Vidar Ljung's educational game hub — a curated collection of browser games specifically adapted as interactive learning material. Click any game below to start playing and learning right away, with more games coming soon!
+            </p>
+        </section>
+
+        <!-- Interactive Search & Category Filter Bar -->
+        <section aria-label="Search and filter games" class="mb-8 sm:mb-10 bg-[#111827]/90 backdrop-blur-md p-4 rounded-2xl border border-slate-800/90 shadow-xl">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/25 cursor-pointer">
+                        All Games
+                    </button>
+                    <button type="button" data-filter="racing" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer">
+                        <i class="fa-solid fa-flag-checkered mr-1.5 text-rose-400"></i>Racing
+                    </button>
+                    <button type="button" data-filter="puzzle" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer">
+                        <i class="fa-solid fa-puzzle-piece mr-1.5 text-emerald-400"></i>Word Puzzle
+                    </button>
+                    <button type="button" data-filter="arcade" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer">
+                        <i class="fa-solid fa-truck-fast mr-1.5 text-cyan-400"></i>Arcade
+                    </button>
+                    <button type="button" data-filter="grammar" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer">
+                        <i class="fa-solid fa-road mr-1.5 text-blue-400"></i>Grammar
+                    </button>
+                    <button type="button" data-filter="reading" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-all cursor-pointer">
+                        <i class="fa-solid fa-book-open mr-1.5 text-amber-400"></i>Reading
+                    </button>
+                </div>
+
+                <!-- Interactive Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search games by title, subject, or category..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Game Grid (3 columns on desktop, 2 on tablet, 1 on mobile) -->
+        <section aria-label="Educational games grid">
+            <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Game cards dynamically rendered via JavaScript -->
+            </div>
+
+            <!-- Empty Search Results State -->
+            <div id="no-results" class="hidden text-center py-14 px-4 bg-[#111827] rounded-3xl border border-slate-800">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400 text-2xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white mb-2">No matching games found</h3>
+                <p class="text-slate-400 text-sm mb-5">Try adjusting your search keywords or reset the category filter to view all 6 interactive games.</p>
+                <button type="button" id="reset-filters-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer">
+                    Show All Games
+                </button>
+            </div>
+        </section>
+
+        <!-- "More Games Coming Soon!" Banner Section -->
+        <section aria-label="Upcoming games announcement" class="mt-10 sm:mt-12">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#111827] via-indigo-950/40 to-[#111827] border border-indigo-500/30 p-6 sm:p-8 shadow-xl">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                            <i class="fa-solid fa-rocket text-xl sm:text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">More Games Coming Soon!</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    Active Development
+                                </span>
+                            </div>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                                New interactive learning games are actively in development for Vidar Ljung students and educators. Stay tuned for fresh subject challenges, vocabulary builders, and classroom-ready browser experiences!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-[#E8D5B7]">
+                            <i class="fa-solid fa-book-open text-indigo-400"></i>
+                            <span>Adapted for Classroom &amp; Self-Study</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-[#090d16] mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                
+                <!-- Footer Vidar Ljung Logo -->
+                <div class="flex items-center gap-4">
+                    <svg viewBox="0 0 285 84" class="h-12 sm:h-14 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vidar Ljung Logo">
+                        <g stroke="#E8D5B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M24 68 V20"/>
+                            <path d="M24 28 C17 20 12 11 14 7 C17 4 23 11 24 23"/>
+                            <path d="M24 40 C14 34 8 26 10 21 C13 17 20 25 24 37"/>
+                            <path d="M24 35 C31 26 36 18 34 13 C31 10 25 18 24 30"/>
+                        </g>
+                        <text x="48" y="32" fill="#E8D5B7" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="28" letter-spacing="3.8">VIDAR</text>
+                        <text x="48" y="59" fill="#E8D5B7" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="28" letter-spacing="3.8">LJUNG</text>
+                        <text x="49" y="71" fill="#E8D5B7" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1.5" opacity="0.92">DEN LILLA SKOLAN MED</text>
+                        <text x="49" y="80" fill="#E8D5B7" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1.5" opacity="0.92">DET STORA HJÄRTAT</text>
+                    </svg>
+                </div>
+
+                <!-- Portal Learning Note -->
+                <div class="max-w-md text-slate-400 text-sm leading-relaxed">
+                    <p>
+                        This portal serves as <span class="text-slate-200 font-medium">interactive learning material</span> for Vidar Ljung, connecting engaging browser games with everyday educational practice.
+                    </p>
+                </div>
+
+                <!-- Copyright & New Tab Notice -->
+                <div class="flex flex-col items-start md:items-end gap-2 text-xs text-slate-500">
+                    <span class="inline-flex items-center gap-1.5 text-slate-400">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-indigo-400"></i>
+                        All games launch in a new browser tab
+                    </span>
+                    <p>© 2026 Vidar Ljung • Interactive Learning Game Portal</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+        <div class="flex items-center gap-3 bg-[#111827] border border-emerald-500/40 text-white px-4 py-3.5 rounded-2xl shadow-2xl shadow-black/70 backdrop-blur-xl">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold text-white">Link copied!</p>
+                <p id="toast-subtitle" class="text-xs text-slate-400 truncate max-w-[260px]">Ready to paste and share</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Complete catalog of the 5 Vidar Ljung Interactive Learning Games
+         */
+        const gamesData = [
+            {
+                id: 'nitro-grand-prix',
+                title: 'Nitro Grand Prix',
+                url: 'https://emil-vl.github.io/Grand-Prix/',
+                category: 'racing',
+                categories: ['racing'],
+                categoryLabel: 'Racing',
+                subjectTag: 'Reflexes & Knowledge',
+                description: 'High-speed arcade racing adapted for interactive learning! Put your knowledge and reflexes to the test as you race down the track toward the finish line.',
+                theme: {
+                    borderHover: 'hover:border-rose-500/60',
+                    shadowHover: 'hover:shadow-rose-500/15',
+                    headerBg: 'from-rose-950 via-orange-950/90 to-[#111827]',
+                    accentText: 'text-rose-400',
+                    badgeBg: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                    btnGradient: 'from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 shadow-rose-600/30',
+                    glowColor: 'bg-rose-500/25'
+                },
+                // Neon red/orange formula race car on a futuristic grid track with speed lines & checkered flag accents
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Futuristic Perspective Grid Track -->
+                        <path d="M0 112 H360 M0 132 H360 M0 152 H360" stroke="#fb7185" stroke-width="1" opacity="0.22"/>
+                        <path d="M55 102 L15 160 M115 102 L95 160 M180 102 L180 160 M245 102 L265 160 M305 102 L345 160" stroke="#f97316" stroke-width="1.2" opacity="0.25"/>
+                        
+                        <!-- Checkered Flag Accents Top-Right -->
+                        <g transform="translate(278, 18) rotate(8)" opacity="0.85">
+                            <rect x="0" y="0" width="12" height="12" fill="#f8fafc"/>
+                            <rect x="12" y="0" width="12" height="12" fill="#1e293b"/>
+                            <rect x="24" y="0" width="12" height="12" fill="#f8fafc"/>
+                            <rect x="36" y="0" width="12" height="12" fill="#1e293b"/>
+                            <rect x="0" y="12" width="12" height="12" fill="#1e293b"/>
+                            <rect x="12" y="12" width="12" height="12" fill="#f8fafc"/>
+                            <rect x="24" y="12" width="12" height="12" fill="#1e293b"/>
+                            <rect x="36" y="12" width="12" height="12" fill="#f8fafc"/>
+                        </g>
+
+                        <!-- Neon Speed Lines -->
+                        <line x1="18" y1="64" x2="92" y2="64" stroke="#fb7185" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                        <line x1="32" y1="80" x2="82" y2="80" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+                        <line x1="12" y1="96" x2="74" y2="96" stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+                        <!-- Nitro Flame Exhaust -->
+                        <path d="M92 84 L52 78 L72 87 L46 93 L92 94 Z" fill="url(#nitroFlame)"/>
+
+                        <!-- Formula Race Car Chassis -->
+                        <g transform="translate(88, 52)">
+                            <!-- Rear Wing -->
+                            <path d="M6 12 L24 12 L20 34 L4 34 Z" fill="#e11d48" stroke="#fda4af" stroke-width="1.5"/>
+                            <!-- Main Aerodynamic Body -->
+                            <path d="M18 34 L54 20 L118 22 L176 38 C184 40 188 45 186 50 L14 50 C10 50 10 40 18 34 Z" fill="url(#formulaBody)"/>
+                            <!-- Cockpit Halo & Driver Helmet -->
+                            <path d="M74 21 C82 10 102 10 110 22" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="92" cy="18" r="6" fill="#facc15"/>
+                            <!-- Racing Stripe -->
+                            <path d="M36 37 L166 42" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Front Nose Wing -->
+                            <path d="M168 44 L196 44 L192 52 L164 52 Z" fill="#fb923c"/>
+                            <!-- Rear Wheel -->
+                            <circle cx="42" cy="50" r="16" fill="#090d16" stroke="#cbd5e1" stroke-width="3.5"/>
+                            <circle cx="42" cy="50" r="6" fill="#f43f5e"/>
+                            <!-- Front Wheel -->
+                            <circle cx="150" cy="50" r="15" fill="#090d16" stroke="#cbd5e1" stroke-width="3.5"/>
+                            <circle cx="150" cy="50" r="5.5" fill="#f97316"/>
+                        </g>
+
+                        <defs>
+                            <linearGradient id="formulaBody" x1="14" y1="20" x2="186" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f43f5e"/>
+                                <stop offset="0.55" stop-color="#ea580c"/>
+                                <stop offset="1" stop-color="#f59e0b"/>
+                            </linearGradient>
+                            <linearGradient id="nitroFlame" x1="92" y1="86" x2="46" y2="86" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fef08a"/>
+                                <stop offset="0.5" stop-color="#f97316"/>
+                                <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                `
+            },
+            {
+                id: 'ft26-gearwords',
+                title: 'FT26 Gearwords',
+                url: 'https://emil-vl.github.io/FT26-Gearwords/',
+                category: 'puzzle',
+                categories: ['puzzle'],
+                categoryLabel: 'Word Puzzle',
+                subjectTag: 'Technical Vocabulary',
+                description: 'Solve automotive and technical vocabulary puzzles! Guess the hidden 5-letter word in six tries using color-coded letter feedback to master key terminology.',
+                theme: {
+                    borderHover: 'hover:border-emerald-500/60',
+                    shadowHover: 'hover:shadow-emerald-500/15',
+                    headerBg: 'from-emerald-950 via-teal-950/90 to-[#111827]',
+                    accentText: 'text-emerald-400',
+                    badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                    btnGradient: 'from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-600/30',
+                    glowColor: 'bg-emerald-500/25'
+                },
+                // Wordle-style glowing green/amber/slate letter tiles ("G E A R S") with subtle mechanical gear accents
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Subtle Mechanical Gear Accents Left & Right -->
+                        <g transform="translate(36, 40)" stroke="#34d399" stroke-width="2" opacity="0.25">
+                            <circle cx="0" cy="0" r="16"/>
+                            <circle cx="0" cy="0" r="6"/>
+                            <path d="M0 -22 V-16 M0 16 V22 M-22 0 H-16 M16 0 H22 M-15 -15 L-11 -11 M11 11 L15 15 M15 -15 L11 -11 M-11 11 L-15 15"/>
+                        </g>
+                        <g transform="translate(324, 118)" stroke="#fbbf24" stroke-width="2" opacity="0.25">
+                            <circle cx="0" cy="0" r="18"/>
+                            <circle cx="0" cy="0" r="7"/>
+                            <path d="M0 -24 V-18 M0 18 V24 M-24 0 H-18 M18 0 H24 M-17 -17 L-13 -13 M13 13 L17 17 M17 -17 L13 -13 M-13 13 L-17 17"/>
+                        </g>
+
+                        <!-- Top Clues Row (Slate / Amber / Green) -->
+                        <g transform="translate(76, 22)">
+                            <rect x="0" y="0" width="36" height="36" rx="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                            <text x="18" y="24" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="17">M</text>
+
+                            <rect x="43" y="0" width="36" height="36" rx="7" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="61" y="24" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="17">O</text>
+
+                            <rect x="86" y="0" width="36" height="36" rx="7" fill="#059669" stroke="#34d399" stroke-width="2"/>
+                            <text x="104" y="24" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="17">A</text>
+
+                            <rect x="129" y="0" width="36" height="36" rx="7" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                            <text x="147" y="24" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="17">T</text>
+
+                            <rect x="172" y="0" width="36" height="36" rx="7" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="190" y="24" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="17">E</text>
+                        </g>
+
+                        <!-- Winning Row: "G E A R S" in Glowing Emerald Green -->
+                        <g transform="translate(76, 68)">
+                            <rect x="0" y="0" width="36" height="38" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                            <text x="18" y="25" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18">G</text>
+
+                            <rect x="43" y="0" width="36" height="38" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                            <text x="61" y="25" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18">E</text>
+
+                            <rect x="86" y="0" width="36" height="38" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                            <text x="104" y="25" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18">A</text>
+
+                            <rect x="129" y="0" width="36" height="38" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                            <text x="147" y="25" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18">R</text>
+
+                            <rect x="172" y="0" width="36" height="38" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                            <text x="190" y="25" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18">S</text>
+                        </g>
+
+                        <!-- Bottom Empty Tiles -->
+                        <g transform="translate(76, 116)" opacity="0.55">
+                            <rect x="0" y="0" width="36" height="26" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+                            <rect x="43" y="0" width="36" height="26" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+                            <rect x="86" y="0" width="36" height="26" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+                            <rect x="129" y="0" width="36" height="26" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+                            <rect x="172" y="0" width="36" height="26" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                `
+            },
+            {
+                id: 'truck-race-snake',
+                title: 'Vidar Ljung Truck Race Snake Edition',
+                url: 'https://emil-vl.github.io/Truck-Race/',
+                category: 'arcade',
+                categories: ['arcade', 'racing'],
+                categoryLabel: 'Arcade & Racing',
+                subjectTag: 'Strategy & Coordination',
+                description: 'Guide your heavy-duty truck across the arena, collect cargo, and grow longer without crashing in this classic snake-inspired educational arcade challenge.',
+                theme: {
+                    borderHover: 'hover:border-cyan-500/60',
+                    shadowHover: 'hover:shadow-cyan-500/15',
+                    headerBg: 'from-cyan-950 via-emerald-950/80 to-[#111827]',
+                    accentText: 'text-cyan-400',
+                    badgeBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                    btnGradient: 'from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 shadow-cyan-600/30',
+                    glowColor: 'bg-cyan-500/25'
+                },
+                // Stylized neon emerald/cyan semi-truck trail on a dark arcade grid collecting glowing cargo cubes
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Dark Arcade Arena Grid -->
+                        <path d="M0 32 H360 M0 64 H360 M0 96 H360 M0 128 H360" stroke="#22d3ee" stroke-width="1" opacity="0.14"/>
+                        <path d="M45 0 V160 M90 0 V160 M135 0 V160 M180 0 V160 M225 0 V160 M270 0 V160 M315 0 V160" stroke="#10b981" stroke-width="1" opacity="0.14"/>
+
+                        <!-- Winding Snake Cargo Trailer Segments (Emerald to Cyan Neon) -->
+                        <g>
+                            <rect x="28" y="96" width="26" height="24" rx="6" fill="#059669" stroke="#34d399" stroke-width="2"/>
+                            <rect x="58" y="78" width="28" height="26" rx="6" fill="#0d9488" stroke="#5eead4" stroke-width="2"/>
+                            <rect x="90" y="60" width="30" height="28" rx="6" fill="#0891b2" stroke="#67e8f9" stroke-width="2"/>
+                            <rect x="124" y="74" width="32" height="30" rx="6" fill="#06b6d4" stroke="#a5f3fc" stroke-width="2"/>
+                            <!-- Tow Hitch Connectors -->
+                            <circle cx="56" cy="100" r="3" fill="#fde047"/>
+                            <circle cx="88" cy="82" r="3" fill="#fde047"/>
+                            <circle cx="122" cy="80" r="3" fill="#fde047"/>
+                        </g>
+
+                        <!-- Semi-Truck Cab (Snake Head) -->
+                        <g transform="translate(160, 58)">
+                            <path d="M0 8 C0 4 4 0 8 0 L38 0 L52 18 L52 42 C52 45 49 48 45 48 L4 48 C1 48 0 45 0 42 Z" fill="url(#semiTruckGrad)"/>
+                            <!-- Windshield -->
+                            <path d="M26 6 L36 6 L46 19 L26 19 Z" fill="#090d16"/>
+                            <!-- Headlights & Beam -->
+                            <rect x="48" y="30" width="5" height="9" rx="2" fill="#fef08a"/>
+                            <path d="M53 30 L96 20 L96 46 L53 39 Z" fill="url(#truckBeam)" opacity="0.45"/>
+                            <!-- Wheels -->
+                            <circle cx="14" cy="48" r="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2.5"/>
+                            <circle cx="38" cy="48" r="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- Glowing Cargo Cube Target -->
+                        <g transform="translate(278, 68)">
+                            <circle cx="16" cy="16" r="20" fill="#34d399" opacity="0.22"/>
+                            <rect x="4" y="4" width="24" height="24" rx="6" fill="#10b981" stroke="#a7f3d0" stroke-width="2.2"/>
+                            <path d="M10 16 H22 M16 10 V22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <defs>
+                            <linearGradient id="semiTruckGrad" x1="0" y1="0" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#34d399"/>
+                                <stop offset="1" stop-color="#06b6d4"/>
+                            </linearGradient>
+                            <linearGradient id="truckBeam" x1="53" y1="34" x2="96" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fef08a"/>
+                                <stop offset="1" stop-color="#fef08a" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                `
+            },
+            {
+                id: 'highway-grammar',
+                title: 'Highway Grammar',
+                url: 'https://emil-vl.github.io/HighwayGrammar/',
+                category: 'grammar',
+                categories: ['grammar'],
+                categoryLabel: 'Grammar',
+                subjectTag: 'English Grammar',
+                description: 'Steer your way through language challenges on the open road! Choose the right lane and master grammar rules in this fast-paced educational highway game.',
+                theme: {
+                    borderHover: 'hover:border-blue-500/60',
+                    shadowHover: 'hover:shadow-blue-500/15',
+                    headerBg: 'from-blue-950 via-indigo-950/90 to-[#111827]',
+                    accentText: 'text-sky-400',
+                    badgeBg: 'bg-blue-500/15 text-sky-300 border-blue-500/30',
+                    btnGradient: 'from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+                    glowColor: 'bg-blue-500/25'
+                },
+                // Night highway perspective with glowing lane lines and overhead green/blue highway road signs showing grammar prompts
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Night Sky Horizon Glow -->
+                        <ellipse cx="180" cy="72" rx="135" ry="26" fill="#3b82f6" opacity="0.22"/>
+                        <line x1="0" y1="74" x2="360" y2="74" stroke="#60a5fa" stroke-width="1.5" opacity="0.35"/>
+
+                        <!-- Perspective Night Highway Asphalt -->
+                        <polygon points="136,74 224,74 324,160 36,160" fill="#090d16"/>
+                        <!-- Glowing Outer Highway Edge Lines -->
+                        <line x1="136" y1="74" x2="36" y2="160" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="224" y1="74" x2="324" y2="160" stroke="#38bdf8" stroke-width="3"/>
+                        <!-- Dashed Center Lane Markings -->
+                        <line x1="165" y1="74" x2="132" y2="160" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="10 8"/>
+                        <line x1="195" y1="74" x2="228" y2="160" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="10 8"/>
+
+                        <!-- Overhead Highway Sign Gantry Frame -->
+                        <path d="M62 84 V26 H298 V84" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="62" y1="32" x2="298" y2="32" stroke="#94a3b8" stroke-width="1.5"/>
+
+                        <!-- Left Overhead Highway Road Sign (Emerald Green Grammar Prompt) -->
+                        <g transform="translate(76, 14)">
+                            <rect x="0" y="0" width="96" height="36" rx="6" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                            <text x="48" y="13" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="0.8">LANE A • VERB</text>
+                            <text x="48" y="27" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="12">SHE GOES</text>
+                        </g>
+
+                        <!-- Right Overhead Highway Road Sign (Royal Blue Grammar Prompt) -->
+                        <g transform="translate(188, 14)">
+                            <rect x="0" y="0" width="96" height="36" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+                            <text x="48" y="13" text-anchor="middle" fill="#bfdbfe" font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="0.8">LANE B • VERB</text>
+                            <text x="48" y="27" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="12">SHE GO</text>
+                        </g>
+
+                        <!-- Stylized Highway Car in Left Lane -->
+                        <g transform="translate(116, 114)">
+                            <polygon points="8,4 0,-20 16,-20" fill="#fef08a" opacity="0.35"/>
+                            <polygon points="36,4 28,-20 44,-20" fill="#fef08a" opacity="0.35"/>
+                            <rect x="4" y="4" width="36" height="24" rx="6" fill="url(#highwayCarGrad)"/>
+                            <rect x="9" y="8" width="26" height="10" rx="3" fill="#090d16"/>
+                            <rect x="7" y="23" width="8" height="3" rx="1.5" fill="#fb7185"/>
+                            <rect x="29" y="23" width="8" height="3" rx="1.5" fill="#fb7185"/>
+                        </g>
+
+                        <defs>
+                            <linearGradient id="highwayCarGrad" x1="4" y1="4" x2="40" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#38bdf8"/>
+                                <stop offset="1" stop-color="#6366f1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                `
+            },
+            {
+                id: 'space-grammar',
+                title: 'SpaceGrammar',
+                url: 'https://emil-vl.github.io/SpaceGrammar/',
+                category: 'grammar',
+                categories: ['grammar', 'arcade'],
+                categoryLabel: 'Grammar • Arcade',
+                subjectTag: 'Irregular Verbs',
+                description: 'Inspired by classic arcade space shooters! Blast through waves of cosmic invaders by mastering irregular English verbs (e.g., go / went / gone, fly / flew / flown) before they reach your starfighter.',
+                theme: {
+                    borderHover: 'hover:border-violet-500/60',
+                    shadowHover: 'hover:shadow-violet-500/15',
+                    headerBg: 'from-violet-950 via-fuchsia-950/85 to-[#111827]',
+                    accentText: 'text-violet-400',
+                    badgeBg: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+                    btnGradient: 'from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 shadow-violet-600/30',
+                    glowColor: 'bg-violet-500/25'
+                },
+                // Retro space-arcade SVG featuring a starfighter laser ship, pixel alien invaders with irregular verb shields, stars & cosmic neon accents
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cosmic Nebula Glow & Starfield -->
+                        <circle cx="90" cy="45" r="42" fill="#8b5cf6" opacity="0.16"/>
+                        <circle cx="275" cy="52" r="46" fill="#ec4899" opacity="0.14"/>
+                        <circle cx="24" cy="24" r="1.5" fill="#f8fafc" opacity="0.8"/>
+                        <circle cx="62" cy="68" r="1.2" fill="#c4b5fd" opacity="0.7"/>
+                        <circle cx="145" cy="18" r="1.8" fill="#fef08a" opacity="0.85"/>
+                        <circle cx="215" cy="24" r="1.3" fill="#f8fafc" opacity="0.75"/>
+                        <circle cx="312" cy="22" r="1.6" fill="#f472b6" opacity="0.85"/>
+                        <circle cx="338" cy="76" r="1.4" fill="#f8fafc" opacity="0.7"/>
+                        <circle cx="38" cy="126" r="1.5" fill="#a78bfa" opacity="0.75"/>
+                        <circle cx="318" cy="134" r="1.5" fill="#38bdf8" opacity="0.75"/>
+
+                        <!-- Left Pixel Alien Invader + Irregular Verb Banner (GO -> WENT -> GONE) -->
+                        <g transform="translate(46, 18)">
+                            <!-- Pixel Invader Sprite -->
+                            <g fill="#a855f7">
+                                <rect x="28" y="0" width="4" height="4"/>
+                                <rect x="44" y="0" width="4" height="4"/>
+                                <rect x="32" y="4" width="4" height="4"/>
+                                <rect x="40" y="4" width="4" height="4"/>
+                                <rect x="28" y="8" width="20" height="4"/>
+                                <rect x="24" y="12" width="8" height="4"/>
+                                <rect x="36" y="12" width="4" height="4"/>
+                                <rect x="44" y="12" width="8" height="4"/>
+                                <rect x="20" y="16" width="36" height="4"/>
+                                <rect x="20" y="20" width="4" height="4"/>
+                                <rect x="28" y="20" width="20" height="4"/>
+                                <rect x="52" y="20" width="4" height="4"/>
+                            </g>
+                            <!-- Irregular Verb Shield Badge -->
+                            <rect x="0" y="27" width="78" height="22" rx="5" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.6"/>
+                            <text x="39" y="41" text-anchor="middle" fill="#f3e8ff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4">GO • WENT • GONE</text>
+                        </g>
+
+                        <!-- Right Pixel Alien Invader + Irregular Verb Banner (FLY -> FLEW -> FLOWN) -->
+                        <g transform="translate(230, 22)">
+                            <!-- Pixel Invader Sprite -->
+                            <g fill="#ec4899">
+                                <rect x="30" y="0" width="4" height="4"/>
+                                <rect x="46" y="0" width="4" height="4"/>
+                                <rect x="34" y="4" width="4" height="4"/>
+                                <rect x="42" y="4" width="4" height="4"/>
+                                <rect x="30" y="8" width="20" height="4"/>
+                                <rect x="26" y="12" width="8" height="4"/>
+                                <rect x="38" y="12" width="4" height="4"/>
+                                <rect x="46" y="12" width="8" height="4"/>
+                                <rect x="22" y="16" width="36" height="4"/>
+                                <rect x="22" y="20" width="4" height="4"/>
+                                <rect x="30" y="20" width="20" height="4"/>
+                                <rect x="54" y="20" width="4" height="4"/>
+                            </g>
+                            <!-- Irregular Verb Shield Badge -->
+                            <rect x="0" y="27" width="82" height="22" rx="5" fill="#3b0764" stroke="#f472b6" stroke-width="1.6"/>
+                            <text x="41" y="41" text-anchor="middle" fill="#fce7f3" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4">FLY • FLEW • FLOWN</text>
+                        </g>
+
+                        <!-- Target Locked Verb Prompt Pill in Center -->
+                        <g transform="translate(134, 58)">
+                            <rect x="0" y="0" width="92" height="22" rx="11" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+                            <text x="46" y="14" text-anchor="middle" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="9" letter-spacing="0.8">PAST: WENT</text>
+                        </g>
+
+                        <!-- Glowing Neon Laser Beam Firing Upward -->
+                        <line x1="180" y1="108" x2="180" y2="83" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="180" y1="108" x2="180" y2="83" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                        <circle cx="180" cy="83" r="4" fill="#7dd3fc" opacity="0.85"/>
+
+                        <!-- Sleek Retro-Futuristic Starfighter Ship -->
+                        <g transform="translate(152, 108)">
+                            <!-- Thruster Flames -->
+                            <polygon points="18,32 23,44 28,32" fill="#f97316"/>
+                            <polygon points="28,32 33,44 38,32" fill="#f97316"/>
+                            <polygon points="20,32 23,40 26,32" fill="#fef08a"/>
+                            <polygon points="30,32 33,40 36,32" fill="#fef08a"/>
+                            <!-- Wing Tips -->
+                            <rect x="2" y="18" width="4" height="12" rx="2" fill="#f472b6"/>
+                            <rect x="50" y="18" width="4" height="12" rx="2" fill="#f472b6"/>
+                            <!-- Main Starfighter Hull -->
+                            <polygon points="28,0 38,16 52,26 52,32 36,30 28,34 20,30 4,32 4,26 18,16" fill="url(#starfighterHull)" stroke="#e9d5ff" stroke-width="1.4"/>
+                            <!-- Cockpit Canopy -->
+                            <polygon points="28,9 33,19 28,23 23,19" fill="#090d16" stroke="#38bdf8" stroke-width="1.4"/>
+                        </g>
+
+                        <defs>
+                            <linearGradient id="starfighterHull" x1="4" y1="0" x2="52" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#c084fc"/>
+                                <stop offset="0.55" stop-color="#7c3aed"/>
+                                <stop offset="1" stop-color="#2563eb"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                `
+            },
+            {
+                id: 'blockworld-3d',
+                title: 'BlockWorld 3D',
+                isBeta: true,
+                url: 'https://emil-vl.github.io/BlockWorld3DBeta/',
+                category: 'reading',
+                categories: ['reading', 'adventure'],
+                categoryLabel: 'Reading • Adventure',
+                subjectTag: 'Reading Comprehension',
+                description: 'Embark on a 3D voxel treasure hunt! Read clues carefully, solve reading comprehension challenges, and uncover hidden treasures in an expansive blocky world. (Currently in Beta)',
+                theme: {
+                    borderHover: 'hover:border-amber-500/60',
+                    shadowHover: 'hover:shadow-amber-500/15',
+                    headerBg: 'from-emerald-950 via-amber-950/80 to-[#111827]',
+                    accentText: 'text-amber-400',
+                    badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                    btnGradient: 'from-emerald-600 to-amber-600 hover:from-emerald-500 hover:to-amber-500 shadow-amber-600/30',
+                    glowColor: 'bg-amber-500/25'
+                },
+                // Isometric 3D voxel grass/dirt terrain, blocky trees, golden treasure chest, glowing scroll/compass clue & BETA emblem
+                svgIllustration: `
+                    <svg viewBox="0 0 360 160" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Subtle Voxel Horizon Grid -->
+                        <path d="M0 120 H360 M0 144 H360" stroke="#34d399" stroke-width="1" opacity="0.14"/>
+                        <path d="M90 100 L30 160 M180 100 L180 160 M270 100 L330 160" stroke="#fbbf24" stroke-width="1" opacity="0.14"/>
+
+                        <!-- Top-Left Glowing Clue Scroll & Compass Pill -->
+                        <g transform="translate(22, 46)">
+                            <rect x="0" y="0" width="96" height="34" rx="8" fill="#090d16" stroke="#fbbf24" stroke-width="1.5"/>
+                            <!-- Compass Circle -->
+                            <circle cx="17" cy="17" r="9" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="17,11 20,17 17,23 14,17" fill="#f59e0b"/>
+                            <text x="33" y="14" fill="#fde68a" font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="0.6">CLUE #1</text>
+                            <text x="33" y="25" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="8.5">READ &amp; FIND</text>
+                        </g>
+
+                        <!-- Pixelated Voxel Tree (Left-Center) -->
+                        <g transform="translate(116, 24)">
+                            <!-- Voxel Trunk -->
+                            <rect x="16" y="34" width="12" height="26" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+                            <!-- Layered Blocky Canopy -->
+                            <rect x="4" y="18" width="36" height="18" rx="2" fill="#059669" stroke="#34d399" stroke-width="1.5"/>
+                            <rect x="10" y="6" width="24" height="14" rx="2" fill="#10b981" stroke="#6ee7b7" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Isometric 3D Voxel Terrain Platform (3 stepped grass/dirt cubes) -->
+                        <g transform="translate(132, 66)">
+                            <!-- Back-Left Elevated Grass Cube -->
+                            <g transform="translate(0, 6)">
+                                <polygon points="32,0 64,16 32,32 0,16" fill="#10b981" stroke="#6ee7b7" stroke-width="1.2"/>
+                                <polygon points="0,16 32,32 32,64 0,48" fill="#78350f" stroke="#92400e" stroke-width="1.2"/>
+                                <polygon points="0,16 32,32 32,39 0,23" fill="#059669"/>
+                                <polygon points="64,16 32,32 32,64 64,48" fill="#5c280b" stroke="#78350f" stroke-width="1.2"/>
+                                <polygon points="64,16 32,32 32,39 64,23" fill="#047857"/>
+                            </g>
+
+                            <!-- Back-Right Grass Cube -->
+                            <g transform="translate(64, 6)">
+                                <polygon points="32,0 64,16 32,32 0,16" fill="#10b981" stroke="#6ee7b7" stroke-width="1.2"/>
+                                <polygon points="0,16 32,32 32,64 0,48" fill="#78350f" stroke="#92400e" stroke-width="1.2"/>
+                                <polygon points="0,16 32,32 32,39 0,23" fill="#059669"/>
+                                <polygon points="64,16 32,32 32,64 64,48" fill="#5c280b" stroke="#78350f" stroke-width="1.2"/>
+                                <polygon points="64,16 32,32 32,39 64,23" fill="#047857"/>
+                            </g>
+
+                            <!-- Front-Center Grass Cube -->
+                            <g transform="translate(32, 22)">
+                                <polygon points="32,0 64,16 32,32 0,16" fill="#34d399" stroke="#a7f3d0" stroke-width="1.4"/>
+                                <polygon points="0,16 32,32 32,64 0,48" fill="#92400e" stroke="#b45309" stroke-width="1.2"/>
+                                <polygon points="0,16 32,32 32,40 0,24" fill="#10b981"/>
+                                <polygon points="64,16 32,32 32,64 64,48" fill="#78350f" stroke="#92400e" stroke-width="1.2"/>
+                                <polygon points="64,16 32,32 32,40 64,24" fill="#059669"/>
+                            </g>
+
+                            <!-- Golden Voxel Treasure Chest Sitting on the Front Cube -->
+                            <g transform="translate(46, 8)">
+                                <!-- Treasure Glow Aura -->
+                                <circle cx="18" cy="14" r="22" fill="#fbbf24" opacity="0.28"/>
+                                <!-- Chest Base -->
+                                <rect x="4" y="12" width="28" height="16" rx="2" fill="#b45309" stroke="#fde047" stroke-width="1.8"/>
+                                <!-- Chest Lid -->
+                                <rect x="3" y="5" width="30" height="8" rx="2" fill="#d97706" stroke="#fef08a" stroke-width="1.8"/>
+                                <!-- Golden Latch & Sparkle -->
+                                <rect x="15" y="10" width="6" height="6" rx="1" fill="#fef08a"/>
+                                <path d="M36 2 L38 6 L42 8 L38 10 L36 14 L34 10 L30 8 L34 6 Z" fill="#fef08a"/>
+                            </g>
+                        </g>
+
+                        <!-- Right Floating Voxel Block Accent -->
+                        <g transform="translate(292, 54)">
+                            <polygon points="18,0 36,9 18,18 0,9" fill="#fbbf24" stroke="#fef08a" stroke-width="1.2"/>
+                            <polygon points="0,9 18,18 18,36 0,27" fill="#d97706" stroke="#fbbf24" stroke-width="1.2"/>
+                            <polygon points="36,9 18,18 18,36 36,27" fill="#b45309" stroke="#d97706" stroke-width="1.2"/>
+                        </g>
+                    </svg>
+                `
+            }
+        ];
+
+        // DOM References
+        const gamesGrid = document.getElementById('games-grid');
+        const searchInput = document.getElementById('search-input');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('no-results');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const gameCountBadge = document.getElementById('game-count-badge');
+
+        // Active Filter State
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        /**
+         * Displays a subtle toast notification in the bottom-right corner
+         */
+        let toastTimeout;
+        function showToast(title, subtitle) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-subtitle').textContent = subtitle;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+
+        /**
+         * Copies the game URL to clipboard reliably inside sandboxed iframes
+         */
+        function copyGameLink(event, url, title) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast(`Link to ${title} copied!`, url);
+            } catch (err) {
+                showToast('Unable to copy automatically', url);
+            }
+        }
+
+        /**
+         * Renders the filtered game cards into the responsive grid
+         */
+        function renderGames() {
+            const filteredGames = gamesData.filter(game => {
+                const gameCategories = game.categories || [game.category];
+                const matchesCategory = currentCategory === 'all' || gameCategories.includes(currentCategory);
+                const searchLower = currentSearch.toLowerCase().trim();
+                const matchesSearch = !searchLower || 
+                    game.title.toLowerCase().includes(searchLower) || 
+                    game.description.toLowerCase().includes(searchLower) ||
+                    game.categoryLabel.toLowerCase().includes(searchLower) ||
+                    game.subjectTag.toLowerCase().includes(searchLower);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Update live header badge
+            gameCountBadge.textContent = `${filteredGames.length} Interactive ${filteredGames.length === 1 ? 'Game' : 'Games'}`;
+
+            if (filteredGames.length === 0) {
+                gamesGrid.innerHTML = '';
+                gamesGrid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            gamesGrid.classList.remove('hidden');
+            noResults.classList.add('hidden');
+
+            gamesGrid.innerHTML = filteredGames.map(game => `
+                <article class="group relative flex flex-col bg-[#111827] rounded-3xl border border-slate-800/90 ${game.theme.borderHover} transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${game.theme.shadowHover} overflow-hidden">
+                    
+                    <!-- Clickable Top Artwork & Info Area -->
+                    <a href="${game.url}" target="_blank" rel="noopener noreferrer" aria-label="Play ${game.title} (opens in a new tab)" class="block focus:outline-none">
+                        <!-- Custom Thematic SVG Artwork Header -->
+                        <div class="relative h-44 sm:h-48 w-full bg-gradient-to-br ${game.theme.headerBg} overflow-hidden border-b border-slate-800/80">
+                            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-52 h-24 ${game.theme.glowColor} rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                            
+                            <div class="relative z-10 w-full h-full transform group-hover:scale-105 transition-transform duration-500">
+                                ${game.svgIllustration}
+                            </div>
+
+                            <!-- Category Badge -->
+                            <div class="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md border ${game.theme.badgeBg}">
+                                    ${game.categoryLabel}
+                                </span>
+                                ${game.isBeta ? `
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-display font-extrabold tracking-wider uppercase bg-amber-500/25 text-amber-200 border border-amber-400/50 backdrop-blur-md shadow-sm">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                        BETA
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- External Link Indicator -->
+                            <div class="absolute top-3.5 right-3.5 z-20">
+                                <span title="Opens in a new tab" class="w-8 h-8 rounded-full bg-[#090d16]/75 backdrop-blur-md border border-slate-700/70 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:bg-[#090d16] transition-colors">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Game Title & Educational Description -->
+                        <div class="p-6 pb-3">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider ${game.theme.accentText}">
+                                    ${game.subjectTag}
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-indigo-200 transition-colors leading-snug">
+                                    ${game.title}
+                                </h2>
+                                ${game.isBeta ? `
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                                        BETA
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                ${game.description}
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Bottom Controls: Displayed URL Pill, Copy Link & Play Now Button -->
+                    <div class="mt-auto p-6 pt-3 flex flex-col gap-3">
+                        <!-- Displayed URL Pill & Copy Link Button -->
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#090d16] border border-slate-800/90 text-xs text-slate-400">
+                            <div class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-link text-slate-500 shrink-0"></i>
+                                <span class="truncate font-mono select-all">${game.url.replace('https://', '')}</span>
+                            </div>
+                            <button 
+                                type="button"
+                                onclick="copyGameLink(event, '${game.url}', '${game.title.replace(/'/g, "\\'")}')"
+                                class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-medium transition-colors cursor-pointer"
+                                title="Copy game URL to clipboard"
+                            >
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy Link</span>
+                            </button>
+                        </div>
+
+                        <!-- Primary Play Now CTA -->
+                        <a 
+                            href="${game.url}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r ${game.theme.btnGradient} text-white font-display font-bold text-base shadow-lg transition-all duration-200 active:scale-[0.98]"
+                        >
+                            <i class="fa-solid fa-play text-sm"></i>
+                            <span>Play Now</span>
+                            <span class="text-xs font-sans font-normal opacity-85 ml-0.5">(new tab)</span>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Category Filter Click Handlers
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/25', 'font-semibold');
+                    b.classList.add('text-slate-300', 'bg-slate-800/80', 'font-medium');
+                });
+                btn.classList.remove('text-slate-300', 'bg-slate-800/80', 'font-medium');
+                btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/25', 'font-semibold');
+
+                currentCategory = btn.getAttribute('data-filter');
+                renderGames();
+            });
+        });
+
+        // Search Input Handler
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderGames();
+        });
+
+        // Reset Filters Button Handler
+        resetFiltersBtn.addEventListener('click', () => {
+            currentCategory = 'all';
+            currentSearch = '';
+            searchInput.value = '';
+            filterButtons.forEach(b => {
+                if (b.getAttribute('data-filter') === 'all') {
+                    b.click();
+                }
+            });
+        });
+
+        // Render all 4 games on initial page load
+        document.addEventListener('DOMContentLoaded', renderGames);
+    </script>
+</body>
+</html>
